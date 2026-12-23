@@ -39,12 +39,7 @@ jobs:
 
   test:
     runs-on: ubuntu-latest
-
-    services:
-      mongo:
-        image: mongo
-        ports:
-          - '27017:27017'
+    needs: mongo-init
 
     steps:
       - name: Checkout Repository
