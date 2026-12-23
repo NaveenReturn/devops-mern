@@ -35,7 +35,7 @@ jobs:
         working-directory: ./backend
         run: |
           npm install
-          node seedTaskDate.js
+          node seedTasksDate.js
 
   test:
     runs-on: ubuntu-latest
