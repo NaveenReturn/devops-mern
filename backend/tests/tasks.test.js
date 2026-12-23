@@ -8,8 +8,12 @@ describe('GET api/tasks',()=>{
     });
     it('it should return array ok',async()=>{
         const res = await request(app).get('/api/tasks');
-        expect(typeof res.body).toBe("object");
-        expect(res.body).toHaveProperty("tasks")
+        expect(Array.isArray(res.body)).toBe(true);
+        res.body.forEach(task => {
+            expect(task).toHaveProperty('_id');
+            expect(task).toHaveProperty('text');
+            console.log(task)
+        });
     });
 })
 
